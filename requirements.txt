@@ -1,0 +1,5 @@
+Pillow
+fpdf
+pymupdf
+pdf2docx
+docx2pdf
