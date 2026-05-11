@@ -3,3 +3,4 @@ fpdf
 pymupdf
 pdf2docx
 docx2pdf
+python-docx
