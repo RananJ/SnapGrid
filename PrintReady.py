@@ -149,7 +149,7 @@ def main():
     
     elif args.mode == "docx2pdf":
         out = args.output if args.output.endswith(".pdf") else f"{args.output}.pdf"
-        convert_to_pdf(tool, args.input[0], out)
+        convert_docx_to_pdf(tool, args.input[0], out)
 
 
 if __name__ == "__main__":

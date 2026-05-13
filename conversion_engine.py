@@ -16,12 +16,12 @@ def convert_pdf_to_docx(self, input_pdf, output_docx):
 
     if has_text:
         print(f"Info: Text detected. Converting {input_pdf} to DOCX (Standard Mode).")
-        convert_to_docx_heavy(self, input_pdf, output_docx)
+        convert_to_docx(self, input_pdf, output_docx)
     else:
         print(f"Info: No text detected. Converting {input_pdf} to DOCX (Image Extraction Mode).")
-        convert_fast_image_only(self, input_pdf, output_docx)
+        convert_image_only(self, input_pdf, output_docx)
 
-def convert_fast_image_only(self, pdf_path, docx_path):
+def convert_image_only(self, pdf_path, docx_path):
     """
     Screenshots each PDF page and places it in a Word document.
     """
@@ -52,7 +52,7 @@ def convert_fast_image_only(self, pdf_path, docx_path):
     pdf_doc.close()
     print(f"Success: Image extraction complete for {docx_path}")
 
-def convert_to_docx_heavy(self, pdf_in, docx_out):
+def convert_to_docx(self, pdf_in, docx_out):
     """
     Standard layout analysis for text-based PDFs.
     """
@@ -61,10 +61,10 @@ def convert_to_docx_heavy(self, pdf_in, docx_out):
     cv.close()
     print(f"Success: Conversion complete for {docx_out}")
 
-def convert_to_pdf(self, docx_in, pdf_out):
+def convert_docx_to_pdf(self, docx_in, pdf_out):
     """
     Converts Word documents back into PDFs.
     """
     docx_to_pdf_convert(docx_in, pdf_out)
     print(f"Success: PDF created at {pdf_out}")
-
+
