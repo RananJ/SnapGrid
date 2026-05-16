@@ -1,13 +1,13 @@
 import argparse
 from PIL import Image
 from fpdf import FPDF
-from conversion_engine import convert_pdf_to_docx, convert_to_pdf
+from conversion_engine import convert_pdf_to_docx, convert_docx_to_pdf
 from docx import Document
 from docx.shared import Inches, Pt
 from docx.enum.table import WD_ALIGN_VERTICAL, WD_ROW_HEIGHT_RULE
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
-class PrintReady:
+class SnapGrid:
     def __init__(self):
         # Default margins in millimeters (safe for most printers)
         self.margin = 10  
@@ -81,7 +81,7 @@ class PrintReady:
 
         table = doc.add_table(rows=0, cols=cols)
         # Remove internal cell padding
-        table.left_padding = table.right_padding = table.top_padding = table.bottom_padding = 0
+        # (Padding cannot be set directly on table object in python-docx)
 
         for i, img_path in enumerate(images):
             if i % cols == 0:
@@ -125,13 +125,13 @@ class PrintReady:
 def main():
     parser = argparse.ArgumentParser(description="PrintReady: Image Grid & Document Converter")
     parser.add_argument("--mode", choices=["pdf", "pdf2docx", "docx2pdf", "word"], required=True)
-    parser.add_argument("--input", nargs="+", help="Paths to input files (images or documents)")
+    parser.add_argument("--input", nargs="+", required=True, help="Paths to input files (images or documents)")
     parser.add_argument("--output", default="output_file", help="Name of the output file")
     parser.add_argument("--grid", default="1x1", help="Grid format (e.g., 2x2, 2x3)")
     parser.add_argument("--dim", type=float, default=100.0, help="Max image width in mm")
     
     args = parser.parse_args()
-    tool = PrintReady()
+    tool = SnapGrid()
 
     if args.mode == "pdf":
         cols, rows = map(int, args.grid.split("x"))
