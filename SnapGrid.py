@@ -123,7 +123,7 @@ class SnapGrid:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="PrintReady: Image Grid & Document Converter")
+    parser = argparse.ArgumentParser(description="SnapGrid: Image Grid & Document Converter")
     parser.add_argument("--mode", choices=["pdf", "pdf2docx", "docx2pdf", "word"], required=True)
     parser.add_argument("--input", nargs="+", required=True, help="Paths to input files (images or documents)")
     parser.add_argument("--output", default="output_file", help="Name of the output file")
