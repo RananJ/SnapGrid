@@ -1,12 +1,8 @@
 ---
 name: snapgrid
 description: Generates perfectly aligned image grids on A4 paper (PDF/Word) and handles offline conversions.
-metadata:
-  openclaw:
-    requires:
-      bins: ["python"]
----
 
+---
 # SnapGrid
 
 Use this skill when a user wants to organize multiple images into uniform grids on a printable layout, convert image-heavy PDFs into clean Word documents, or convert Word files back to PDFs.
@@ -76,5 +72,7 @@ Converts Word documents back into clean printable PDF files.
 - Offline processing
 - Python-powered workflow
 - Supports custom grid sizes
+
+```
 
 ```
