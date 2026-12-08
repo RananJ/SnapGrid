@@ -1,6 +1,6 @@
-Pillow
-fpdf
-pymupdf
-pdf2docx
-docx2pdf
-python-docx
+Pillow>=10.0
+fpdf2>=2.8
+PyMuPDF>=1.24
+pdf2docx>=0.5.8
+python-docx>=1.1
+pywin32>=306; sys_platform == "win32"
