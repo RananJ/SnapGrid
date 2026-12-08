@@ -1,11 +1,11 @@
 ---
 name: snapgrid
-description: Generates perfectly aligned image grids on A4 paper (PDF/Word) and handles offline conversions.
+description: Generates aligned image grids on A4 paper (PDF/Word) and converts PDF to DOCX or DOCX to PDF offline, with automatic text-versus-scan handling.
 
 ---
 # SnapGrid
 
-Use this skill when a user wants to organize multiple images into uniform grids on a printable layout, convert image-heavy PDFs into clean Word documents, or convert Word files back to PDFs.
+Use this skill when a user wants to organize multiple images into uniform grids on a printable layout, convert a PDF into Word, or convert a Word document back to PDF.
 
 ## Execution Model
 
@@ -44,9 +44,26 @@ python {baseDir}/SnapGrid.py --mode pdf --grid 3x3 --input img1.jpg img2.jpg img
 python {baseDir}/SnapGrid.py --mode pdf2docx --input sample.pdf
 ```
 
-### Purpose
+Writes `sample.docx` next to the input unless `--output` is given.
 
-Converts image-heavy or printable PDFs into editable Word documents while preserving layout structure as much as possible.
+### Rules
+
+- Pass exactly one input PDF.
+- The default `--engine auto` reconstructs editable text/tables for text-based PDFs and uses page snapshots for scans or image-only PDFs.
+- Use `--engine layout` to force editable reconstruction, or `--engine snapshot` to force visual fidelity.
+- Snapshot mode does **not** perform OCR. A scanned PDF becomes one full-page picture per Word page, not editable text. Tell the user this when they ask for editable text from a scan.
+- Use `--dpi` to control snapshot resolution: 72-600, default 200. Use 150 for smaller files and 300 for print or archival scans.
+- Password-protected PDFs must be unlocked before conversion.
+- If layout reconstruction fails, the tool automatically falls back to page snapshots and reports the fallback.
+- If the user reports shifted layout or missing details after `--engine layout`, rerun with `--engine snapshot` instead of trying to repair the DOCX manually.
+
+### Examples
+
+```bash
+python {baseDir}/SnapGrid.py --mode pdf2docx --input report.pdf
+python {baseDir}/SnapGrid.py --mode pdf2docx --input scan.pdf --engine snapshot --dpi 300
+python {baseDir}/SnapGrid.py --mode pdf2docx --input report.pdf --engine layout --output report_editable.docx
+```
 
 ---
 
@@ -58,9 +75,20 @@ Converts image-heavy or printable PDFs into editable Word documents while preser
 python {baseDir}/SnapGrid.py --mode docx2pdf --input sample.docx
 ```
 
+Writes `sample.pdf` next to the input unless `--output` is given.
+
 ### Purpose
 
 Converts Word documents back into clean printable PDF files.
+
+### Rules
+
+- Pass exactly one input DOCX.
+- Uses Microsoft Word on Windows and LibreOffice on Linux/macOS, or when Word is unavailable.
+- The conversion is fully offline; no cloud API is used.
+- If no engine is installed, the command fails with guidance to install Microsoft Word or LibreOffice.
+- Password-protected or corrupt DOCX files are rejected before conversion.
+- Word and LibreOffice may render the same DOCX slightly differently. Do not promise pixel-identical output across machines.
 
 ---
 
@@ -68,11 +96,9 @@ Converts Word documents back into clean printable PDF files.
 
 - A4 print-ready layouts
 - Uniform image alignment
-- PDF ↔ DOCX conversion
+- Editable PDF-to-DOCX reconstruction for text PDFs
+- Page-faithful snapshots for scanned or image-heavy PDFs
+- Classic DOCX-to-PDF export through Word or LibreOffice
 - Offline processing
 - Python-powered workflow
 - Supports custom grid sizes
-
-```
-
-```
